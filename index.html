@@ -9,7 +9,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://shellsec.com/gen/">
     <link rel="alternate" hreflang="en" href="https://shellsec.com/gen/en/">
     <link rel="alternate" hreflang="x-default" href="https://shellsec.com/gen/">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
     <main class="container">
@@ -145,6 +145,16 @@
             </div>
         </div>
 
+        <div class="scene-controls">
+            <label for="scene-category">场景类型</label>
+            <select id="scene-category" class="select-group">
+                <option value="random">随机</option>
+                <option value="work">工作</option>
+                <option value="commute">通勤</option>
+                <option value="leisure">休闲</option>
+            </select>
+            <button type="button" id="generate-scene" class="action-btn generate-single-btn">换个场景</button>
+        </div>
         <button type="button" id="generate-all" class="generate-both-btn">生成全部</button>
         </div>
         <aside class="persona" aria-labelledby="persona-title">
@@ -186,6 +196,6 @@
 
     <div id="notification" class="notification" role="status" data-success="已复制到剪贴板" data-failure="复制失败，请手动选取文本"></div>
 
-    <script src="generator.js?v=5"></script>
+    <script src="generator.js?v=6"></script>
 </body>
 </html>

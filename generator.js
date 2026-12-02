@@ -50,7 +50,7 @@ const occupations = [
     ['咖啡师', 'Barista'], ['花艺师', 'Florist'], ['剪辑师', 'Video editor'],
     ['档案助理', 'Archives assistant'], ['排版员', 'Typesetter'], ['维修技师', 'Repair technician']
 ];
-const everydayScenes = [
+const leisureScenes = [
     {
         interest: ['骑行', 'Cycling'],
         scene: ['周末清晨的河堤，停下来检查自行车', 'On a riverside path early Saturday, stops to check the bike'],
@@ -85,8 +85,63 @@ const everydayScenes = [
         outfit: ['灰色连帽衫、工装裤和园艺手套', 'Grey hoodie, work trousers and gardening gloves'],
         posture: ['站在盆栽架前，俯身凑近叶片', 'Standing by the plant rack and leaning in to examine a leaf'],
         gesture: ['一手拨开叶片，另一手扶稳花盆', 'Parts the leaves with one hand and steadies the pot with the other']
+    },
+    {
+        interest: ['速写', 'Sketching'],
+        scene: ['周末在公园树荫下画路过的行人', 'Sketches passersby from the shade of a park tree'],
+        outfit: ['淡黄色亚麻衬衫、宽松牛仔裤', 'Pale yellow linen shirt and relaxed jeans'],
+        posture: ['坐在长椅边缘，一只脚略向前伸', 'Sits on the edge of a bench with one foot extended slightly'],
+        gesture: ['一手托速写本，另一手用铅笔勾线', 'Supports a sketchbook with one hand and draws with a pencil']
+    },
+    {
+        interest: ['徒步', 'Hiking'],
+        scene: ['在山间步道的转弯处停下看路线', 'Pauses at a bend in a hillside trail to check the route'],
+        outfit: ['橄榄绿抓绒外套、速干长裤和登山鞋', 'Olive fleece, quick-dry trousers and hiking boots'],
+        posture: ['双脚站稳在碎石路上，低头看地图', 'Stands firmly on the gravel and looks down at the map'],
+        gesture: ['双手展开户外地图，用拇指压住折痕', 'Unfolds a trail map with both hands and flattens a crease with a thumb']
     }
 ];
+const workScenes = [
+    {
+        scene: ['上班后在工作台前核对当天的任务', 'Checks the day’s tasks at a workbench after arriving'],
+        outfit: ['深蓝棉质衬衫、灰色直筒长裤', 'Navy cotton shirt and straight-leg grey trousers'],
+        posture: ['站在台前，身体略微前倾', 'Standing at the bench and leaning forward slightly'],
+        gesture: ['一手按住清单，另一手用笔圈出第一项', 'Holds a checklist flat and circles the first item with a pen']
+    },
+    {
+        scene: ['午后在休息区准备一杯咖啡', 'Makes an afternoon coffee in the staff break room'],
+        outfit: ['米白针织开衫、藏蓝长裤', 'Cream knit cardigan and navy trousers'],
+        posture: ['站在水吧旁，肩膀自然放松', 'Standing at the counter with relaxed shoulders'],
+        gesture: ['拿着杯柄，将杯子推到咖啡机出水口下', 'Holds the mug by its handle and slides it under the coffee spout']
+    },
+    {
+        scene: ['下班前整理工作台和随身笔记', 'Tidies the workstation and personal notes before leaving'],
+        outfit: ['浅灰牛津纺衬衫、黑色长裤', 'Light grey Oxford shirt and black trousers'],
+        posture: ['站在工作台一侧，身体微微侧转', 'Standing at one side of the workstation with the torso turned slightly'],
+        gesture: ['把笔夹进记事本，随后用手掌合上本子', 'Clips a pen into a notebook and closes it with a palm']
+    }
+];
+const commuteScenes = [
+    {
+        scene: ['工作日早晨在地铁站台等车', 'Waits on a subway platform on a weekday morning'],
+        outfit: ['驼色短风衣、深色长裤和帆布托特包', 'Short camel trench coat, dark trousers and a canvas tote'],
+        posture: ['站在安全线后，身体朝向来车方向', 'Standing behind the safety line and facing the approaching train'],
+        gesture: ['一手扶住肩上的包带，抬眼看站台指示灯', 'Steadies a shoulder strap with one hand and looks up at the platform lights']
+    },
+    {
+        scene: ['小雨中沿街步行去车站', 'Walks toward the station in light rain'],
+        outfit: ['灰蓝防水外套、直筒长裤和防水短靴', 'Slate blue rain jacket, straight-leg trousers and waterproof boots'],
+        posture: ['迈步绕开水洼，身体略向前倾', 'Steps around a puddle with a slight forward lean'],
+        gesture: ['一手撑伞，另一手把背包带往肩上提', 'Holds an umbrella and pulls a backpack strap higher on the shoulder']
+    },
+    {
+        scene: ['下班后在公交站等回家的车', 'Waits for the bus home after work'],
+        outfit: ['烟灰色羊毛外套、卡其长裤和围巾', 'Charcoal wool coat, khaki trousers and a scarf'],
+        posture: ['站在候车亭里，重心落在一条腿上', 'Standing in a bus shelter with weight shifted onto one leg'],
+        gesture: ['抬手把围巾拢紧，朝车来的方向看', 'Pulls the scarf closer with one hand and looks down the road']
+    }
+];
+const scenePools = { work: workScenes, commute: commuteScenes, leisure: leisureScenes };
 const residenceCities = [
     ['北京', 'Beijing'], ['上海', 'Shanghai'], ['广州', 'Guangzhou'],
     ['深圳', 'Shenzhen'], ['杭州', 'Hangzhou'], ['成都', 'Chengdu'],
@@ -126,6 +181,24 @@ const personalities = [
     ['ESFP', '喜欢热闹，也乐于分享趣事', 'Enjoys lively company and sharing stories']
 ];
 
+function setPersonDetails(details) {
+    for (const [key, value] of Object.entries(details)) {
+        document.querySelector('[data-person="' + key + '"]').textContent = value;
+    }
+}
+
+function refreshScene() {
+    const category = field('scene-category').value;
+    const pool = category === 'random' ? Object.values(scenePools).flat() : scenePools[category];
+    const currentScene = document.querySelector('[data-person="scene"]').textContent;
+    const scene = choose(pool.filter(candidate => localized(candidate.scene) !== currentScene));
+    const details = {
+        ...scene,
+        interest: scene.interest || choose(leisureScenes).interest
+    };
+    setPersonDetails(Object.fromEntries(Object.entries(details).map(([key, pair]) => [key, localized(pair)])));
+}
+
 function refreshPersonDetails() {
     const today = new Date();
     const age = 18 + randomBelow(48);
@@ -139,7 +212,6 @@ function refreshPersonDetails() {
     const weight = Math.round((height / 100) ** 2 * (19 + randomBelow(81) / 10));
     const [avatar, ...appearance] = choose(appearances);
     const [type, ...description] = choose(personalities);
-    const scene = choose(everydayScenes);
 
     field('persona-avatar').textContent = avatar;
     const details = {
@@ -150,20 +222,14 @@ function refreshPersonDetails() {
         height: height + ' cm',
         weight: weight + ' kg',
         appearance: localized(appearance),
-        outfit: localized(scene.outfit),
         voice: Object.values(voiceTraits).map(options => localized(choose(options))).join(chineseInterface ? '、' : ', '),
         expression: localized(choose(expressions)),
-        posture: localized(scene.posture),
-        gesture: localized(scene.gesture),
         personality: type + ' · ' + localized(description),
-        interest: localized(scene.interest),
         city: localized(choose(residenceCities)),
-        occupation: localized(choose(occupations)),
-        scene: localized(scene.scene)
+        occupation: localized(choose(occupations))
     };
-    for (const [key, value] of Object.entries(details)) {
-        document.querySelector('[data-person="' + key + '"]').textContent = value;
-    }
+    setPersonDetails(details);
+    refreshScene();
 }
 const usernameFormats = {
     adjective_noun: () => [choose(words.descriptors), choose(words.creatures)],
@@ -344,5 +410,6 @@ if (configureLanguage()) {
     });
     field('copy-persona-prompt').addEventListener('click', () => copyText(personPrompt()));
     field('generate-all').addEventListener('click', refreshAll);
+    field('generate-scene').addEventListener('click', refreshScene);
     refreshAll();
 }

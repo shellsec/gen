@@ -9,7 +9,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://shellsec.com/gen/">
     <link rel="alternate" hreflang="en" href="https://shellsec.com/gen/en/">
     <link rel="alternate" hreflang="x-default" href="https://shellsec.com/gen/">
-    <link rel="stylesheet" href="../styles.css?v=3">
+    <link rel="stylesheet" href="../styles.css?v=6">
 </head>
 <body>
     <main class="container">
@@ -145,6 +145,16 @@
             </div>
         </div>
 
+        <div class="scene-controls">
+            <label for="scene-category">Scene type</label>
+            <select id="scene-category" class="select-group">
+                <option value="random">Random</option>
+                <option value="work">Work</option>
+                <option value="commute">Commute</option>
+                <option value="leisure">Leisure</option>
+            </select>
+            <button type="button" id="generate-scene" class="action-btn generate-single-btn">Change scene</button>
+        </div>
         <button type="button" id="generate-all" class="generate-both-btn">Generate all</button>
         </div>
         <aside class="persona" aria-labelledby="persona-title">
@@ -186,6 +196,6 @@
 
     <div id="notification" class="notification" role="status" data-success="Copied to clipboard" data-failure="Copy failed. Select and copy the text manually."></div>
 
-    <script src="../generator.js?v=5"></script>
+    <script src="../generator.js?v=6"></script>
 </body>
 </html>
