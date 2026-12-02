@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Random Account Details Generator</title>
-    <meta name="description" content="Generate random usernames, 4–64 character passwords, test emails, display names, UUIDs and six-digit PINs. Customize passwords and copy any result.">
+    <meta name="description" content="Generate random usernames, 4–64 character passwords, test emails, display names, UUIDs, six-digit PINs and Chinese names. Customize passwords and copy any result.">
     <link rel="canonical" href="https://shellsec.com/gen/en/">
     <link rel="alternate" hreflang="zh-CN" href="https://shellsec.com/gen/">
     <link rel="alternate" hreflang="en" href="https://shellsec.com/gen/en/">
@@ -79,6 +79,25 @@
                     <button type="button" class="action-btn copy-btn" data-copy="testPin">Copy</button>
                 </div>
             </div>
+            <article class="result-box chinese-name-card" aria-labelledby="chineseNameLabel">
+                <h2 id="chineseNameLabel" class="result-label" style="margin: 0">Chinese name</h2>
+                <div class="button-group">
+                    <button type="button" class="action-btn generate-single-btn" data-generate="chineseName">Generate</button>
+                    <button type="button" class="action-btn copy-btn" data-copy="chineseName">Copy</button>
+                </div>
+                <div class="result-value" aria-live="polite">
+                    <span id="chineseName" lang="zh-CN"></span>
+                    <span id="chineseNameGenderResult"></span>
+                </div>
+                <div class="chinese-name-options">
+                    <label for="chineseNameGender">Gender</label>
+                    <select id="chineseNameGender" class="select-group">
+                        <option value="random">Random</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+            </article>
         </div>
 
         <div class="options-container">

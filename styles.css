@@ -219,3 +219,22 @@ input { accent-color: var(--accent); }
 }
 
 .project-links a { color: var(--accent); text-underline-offset: 3px; }
+
+.chinese-name-card { grid-column: 1 / -1; }
+
+.chinese-name-options {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--muted);
+}
+
+.chinese-name-options select { width: auto; }
+
+#chineseNameGenderResult {
+    margin-inline-start: 6px;
+    color: var(--muted);
+    font: 400 13px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+}

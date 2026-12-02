@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>随机账号信息生成器</title>
-    <meta name="description" content="在线随机生成用户名、4–64 位密码、测试邮箱、显示昵称、UUID 和六位 PIN。可自定义密码字符类型，一键生成和复制。">
+    <meta name="description" content="在线随机生成用户名、4–64 位密码、测试邮箱、显示昵称、UUID、六位 PIN 和中文姓名。可自定义密码字符类型，一键生成和复制。">
     <link rel="canonical" href="https://shellsec.com/gen/">
     <link rel="alternate" hreflang="zh-CN" href="https://shellsec.com/gen/">
     <link rel="alternate" hreflang="en" href="https://shellsec.com/gen/en/">
@@ -79,6 +79,25 @@
                     <button type="button" class="action-btn copy-btn" data-copy="testPin">复制</button>
                 </div>
             </div>
+            <article class="result-box chinese-name-card" aria-labelledby="chineseNameLabel">
+                <h2 id="chineseNameLabel" class="result-label" style="margin: 0">中文姓名</h2>
+                <div class="button-group">
+                    <button type="button" class="action-btn generate-single-btn" data-generate="chineseName">生成</button>
+                    <button type="button" class="action-btn copy-btn" data-copy="chineseName">复制</button>
+                </div>
+                <div class="result-value" aria-live="polite">
+                    <span id="chineseName" lang="zh-CN"></span>
+                    <span id="chineseNameGenderResult"></span>
+                </div>
+                <div class="chinese-name-options">
+                    <label for="chineseNameGender">性别</label>
+                    <select id="chineseNameGender" class="select-group">
+                        <option value="random">随机</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                    </select>
+                </div>
+            </article>
         </div>
 
         <div class="options-container">

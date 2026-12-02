@@ -14,6 +14,24 @@ const groups = {
     symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
 };
 
+const chineseSurnames = [
+    '王', '李', '张', '刘', '陈', '杨', '黄', '赵', '吴', '周', '徐', '孙',
+    '马', '朱', '胡', '郭', '何', '林', '梁', '宋', '郑', '谢', '许', '沈',
+    '苏', '叶', '陆', '顾', '孟', '白', '方', '程'
+];
+const chineseGivenNames = {
+    male: [
+        '景行', '修远', '明哲', '子谦', '文昊', '启航', '彦博', '思齐',
+        '承宇', '嘉树', '明朗', '泽川', '晨阳', '俊逸', '书恒', '云舟',
+        '怀瑾', '知远', '立言', '亦安', '宁', '朗', '岳', '谦'
+    ],
+    female: [
+        '清宁', '予曦', '若岚', '书瑶', '诗晴', '雨棠', '静宜', '思齐',
+        '映荷', '云舒', '舒雅', '欣然', '念慈', '疏桐', '宛如', '星晚',
+        '嘉言', '语恬', '知夏', '亦安', '宁', '悦', '婉', '瑶'
+    ]
+};
+
 const randomWord = new Uint32Array(1);
 function randomBelow(size) {
     const ceiling = 2 ** 32 - (2 ** 32 % size);
@@ -77,11 +95,23 @@ function refreshPin() {
     field('testPin').textContent = String(randomBelow(1_000_000)).padStart(6, '0');
 }
 
+function refreshChineseName() {
+    const genderControl = field('chineseNameGender');
+    const gender = genderControl.value === 'random'
+        ? choose(['male', 'female'])
+        : genderControl.value;
+    const name = choose(chineseSurnames) + choose(chineseGivenNames[gender]);
+    field('chineseName').textContent = name;
+    field('chineseNameGenderResult').textContent =
+        genderControl.querySelector('option[value="' + gender + '"]').textContent;
+}
+
 function refreshAll() {
     refreshProfile();
     refreshPassword();
     refreshUuid();
     refreshPin();
+    refreshChineseName();
 }
 
 const notice = field('notification');
@@ -135,7 +165,13 @@ if (configureLanguage()) {
     showLength();
     lengthControl.addEventListener('input', showLength);
 
-    const generators = { profile: refreshProfile, password: refreshPassword, uuid: refreshUuid, pin: refreshPin };
+    const generators = {
+        profile: refreshProfile,
+        password: refreshPassword,
+        uuid: refreshUuid,
+        pin: refreshPin,
+        chineseName: refreshChineseName
+    };
     document.querySelectorAll('[data-generate]').forEach(button => {
         button.addEventListener('click', generators[button.dataset.generate]);
     });
