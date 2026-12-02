@@ -45,18 +45,53 @@ const choose = list => list[randomBelow(list.length)];
 const personLocale = document.documentElement.lang;
 const chineseInterface = personLocale === 'zh-CN';
 const localized = pair => pair[chineseInterface ? 0 : 1];
-const hobbies = [
-    ['骑行', 'Cycling'], ['摄影', 'Photography'], ['烘焙', 'Baking'],
-    ['徒步', 'Hiking'], ['速写', 'Sketching'], ['园艺', 'Gardening'],
-    ['桌游', 'Board games'], ['收集唱片', 'Collecting records']
+const occupations = [
+    ['书店店员', 'Bookshop clerk'], ['产品设计师', 'Product designer'],
+    ['咖啡师', 'Barista'], ['花艺师', 'Florist'], ['剪辑师', 'Video editor'],
+    ['档案助理', 'Archives assistant'], ['排版员', 'Typesetter'], ['维修技师', 'Repair technician']
 ];
-const outfits = [
-    ['深绿帆布夹克、直筒牛仔裤', 'Dark green canvas jacket and straight-leg jeans'],
-    ['米白粗针织衫、深灰长裤', 'Cream chunky-knit sweater and charcoal trousers'],
-    ['浅蓝亚麻衬衫、卡其长裤', 'Light blue linen shirt and khaki trousers'],
-    ['灰色连帽衫、黑色运动裤', 'Grey hoodie and black joggers'],
-    ['藏蓝开衫、浅色牛仔裤', 'Navy cardigan and light-wash jeans'],
-    ['黑色外套、橄榄绿工装裤', 'Black coat and olive cargo trousers']
+const everydayScenes = [
+    {
+        interest: ['骑行', 'Cycling'],
+        scene: ['周末清晨的河堤，停下来检查自行车', 'On a riverside path early Saturday, stops to check the bike'],
+        outfit: ['轻薄防风外套、骑行长裤和头盔', 'Light windbreaker, cycling tights and a helmet'],
+        posture: ['站在自行车一侧，身体略向前倾', 'Standing beside the bike, leaning slightly forward'],
+        gesture: ['一手扶车把，另一手捏了捏刹把', 'One hand steadies the handlebar while the other squeezes the brake lever']
+    },
+    {
+        interest: ['阅读', 'Reading'],
+        scene: ['下班后在街角书店翻阅旧书', 'After work, browses a used book in a corner bookshop'],
+        outfit: ['米白粗针织衫、深灰长裤', 'Cream chunky-knit sweater and charcoal trousers'],
+        posture: ['站在书架旁，肩膀放松', 'Standing beside a shelf with relaxed shoulders'],
+        gesture: ['一手托住书脊，拇指夹着一张旧书签', 'Supports the spine with one hand and holds an old bookmark under the thumb']
+    },
+    {
+        interest: ['摄影', 'Photography'],
+        scene: ['傍晚在街巷拍摄橱窗里的倒影', 'At dusk, photographs a reflection in a shop window'],
+        outfit: ['深绿帆布夹克、直筒牛仔裤', 'Dark green canvas jacket and straight-leg jeans'],
+        posture: ['站在人行道上，身体微微侧转', 'Standing on the sidewalk with the torso turned slightly'],
+        gesture: ['一手托镜头，另一手调整相机拨盘', 'Supports the lens with one hand and turns a camera dial with the other']
+    },
+    {
+        interest: ['烘焙', 'Baking'],
+        scene: ['周日下午在家给刚出炉的面包刷油', 'On Sunday afternoon, brushes oil over freshly baked bread at home'],
+        outfit: ['浅蓝亚麻衬衫、卡其长裤和棉布围裙', 'Light blue linen shirt, khaki trousers and a cotton apron'],
+        posture: ['站在厨房台面前，手肘微弯', 'Standing at the kitchen counter with elbows slightly bent'],
+        gesture: ['捏着刷柄沿面包表面轻轻扫过', 'Holds a pastry brush lightly and sweeps it over the loaf']
+    },
+    {
+        interest: ['园艺', 'Gardening'],
+        scene: ['傍晚在阳台检查盆栽和新叶', 'In the evening, checks potted plants and new leaves on the balcony'],
+        outfit: ['灰色连帽衫、工装裤和园艺手套', 'Grey hoodie, work trousers and gardening gloves'],
+        posture: ['站在盆栽架前，俯身凑近叶片', 'Standing by the plant rack and leaning in to examine a leaf'],
+        gesture: ['一手拨开叶片，另一手扶稳花盆', 'Parts the leaves with one hand and steadies the pot with the other']
+    }
+];
+const residenceCities = [
+    ['北京', 'Beijing'], ['上海', 'Shanghai'], ['广州', 'Guangzhou'],
+    ['深圳', 'Shenzhen'], ['杭州', 'Hangzhou'], ['成都', 'Chengdu'],
+    ['南京', 'Nanjing'], ['武汉', 'Wuhan'], ['西安', "Xi'an"],
+    ['厦门', 'Xiamen'], ['青岛', 'Qingdao'], ['昆明', 'Kunming']
 ];
 const appearances = [
     ['🧑‍🦱', '卷发', 'Curly hair'], ['🧑‍🦰', '红发', 'Red hair'],
@@ -68,22 +103,10 @@ const voiceTraits = {
     pace: [['语速偏慢', 'Unhurried pace'], ['语速适中', 'Moderate pace'], ['语速偏快', 'Brisk pace']],
     phrasing: [['句间稍作停顿', 'Brief pauses between sentences'], ['咬字清楚', 'Crisp articulation'], ['语调起伏明显', 'Expressive intonation']]
 };
-const humanDetails = {
-    expression: [
-        ['嘴角微扬', 'A slight smile'], ['眉梢轻挑', 'One eyebrow slightly raised'],
-        ['眼神专注', 'A focused gaze'], ['神情放松', 'A relaxed expression']
-    ],
-    posture: [
-        ['重心落在一条腿上', 'Weight shifted onto one leg'],
-        ['身体略微侧转', 'Torso turned slightly to one side'],
-        ['肩膀自然放松', 'Shoulders naturally relaxed']
-    ],
-    gesture: [
-        ['拇指轻捻袖口', 'Thumb brushing a cuff'], ['用手指整理衣摆', 'Fingers straightening the hem'],
-        ['一只手轻握另一只手腕', 'One hand loosely holding the other wrist'],
-        ['指尖轻触自己的下巴', 'Fingertips lightly touching the chin']
-    ]
-};
+const expressions = [
+    ['嘴角微扬', 'A slight smile'], ['眉梢轻挑', 'One eyebrow slightly raised'],
+    ['眼神专注', 'A focused gaze'], ['神情放松', 'A relaxed expression']
+];
 const personalities = [
     ['INTJ', '喜欢先想清楚再行动', 'Likes to plan before acting'],
     ['INTP', '爱琢磨事物的原理', 'Enjoys figuring out how things work'],
@@ -116,6 +139,7 @@ function refreshPersonDetails() {
     const weight = Math.round((height / 100) ** 2 * (19 + randomBelow(81) / 10));
     const [avatar, ...appearance] = choose(appearances);
     const [type, ...description] = choose(personalities);
+    const scene = choose(everydayScenes);
 
     field('persona-avatar').textContent = avatar;
     const details = {
@@ -126,13 +150,16 @@ function refreshPersonDetails() {
         height: height + ' cm',
         weight: weight + ' kg',
         appearance: localized(appearance),
-        outfit: localized(choose(outfits)),
+        outfit: localized(scene.outfit),
         voice: Object.values(voiceTraits).map(options => localized(choose(options))).join(chineseInterface ? '、' : ', '),
-        expression: localized(choose(humanDetails.expression)),
-        posture: localized(choose(humanDetails.posture)),
-        gesture: localized(choose(humanDetails.gesture)),
+        expression: localized(choose(expressions)),
+        posture: localized(scene.posture),
+        gesture: localized(scene.gesture),
         personality: type + ' · ' + localized(description),
-        interest: localized(choose(hobbies))
+        interest: localized(scene.interest),
+        city: localized(choose(residenceCities)),
+        occupation: localized(choose(occupations)),
+        scene: localized(scene.scene)
     };
     for (const [key, value] of Object.entries(details)) {
         document.querySelector('[data-person="' + key + '"]').textContent = value;
@@ -225,9 +252,11 @@ function personPrompt() {
                 detail('height') + '，体重 ' + detail('weight') + '。外观为' + detail('appearance') +
                 '，穿着' + detail('outfit') + '。',
             '性格设定：' + detail('personality') + '。兴趣：' + detail('interest') + '。',
+            '角色背景：现居' + detail('city') + '，职业为' + detail('occupation') + '。',
+            '当下场景：' + detail('scene') + '。',
             '说话声音：' + detail('voice') + '。',
-            '表情：' + detail('expression') + '。姿态：' + detail('posture') + '。习惯动作：' + detail('gesture') + '。',
-            '用柔和侧光表现面部、手部与衣料的质感。背景简洁，画面中不添加文字。'
+            '表情：' + detail('expression') + '。姿态：' + detail('posture') + '。当下动作：' + detail('gesture') + '。',
+            '用符合场景的光线表现面部、手部与衣料质感，保留活动所需的道具。画面中不添加文字。'
         ].join('\n');
     }
     return [
@@ -236,9 +265,11 @@ function personPrompt() {
             '. Height: ' + detail('height') + '. Weight: ' + detail('weight') + '. Appearance: ' +
             detail('appearance') + '. Outfit: ' + detail('outfit') + '.',
         'Personality: ' + detail('personality') + '. Interest: ' + detail('interest') + '.',
+        'Character background: Lives in ' + detail('city') + '. Occupation: ' + detail('occupation') + '.',
+        'Current scene: ' + detail('scene') + '.',
         'Speaking voice: ' + detail('voice') + '.',
-        'Expression: ' + detail('expression') + '. Posture: ' + detail('posture') + '. Mannerism: ' + detail('gesture') + '.',
-        'Use soft side lighting to reveal the texture of the face, hands and clothing. Keep the background simple and text-free.'
+        'Expression: ' + detail('expression') + '. Posture: ' + detail('posture') + '. Current action: ' + detail('gesture') + '.',
+        'Use lighting that fits the scene to reveal the texture of the face, hands and clothing. Include the props needed for the activity and keep the image text-free.'
     ].join('\n');
 }
 
